@@ -3,22 +3,22 @@ name: install-skills
 description: >-
   Interactively install skills from a skill library repo (default
   FurkanEdizkan/My-Skills) into the current project or user-level — both the
-  library's own skills and its curated third-party "favorite" skills, which are
+  library's own skills and its curated external (third-party) skills, which are
   installed straight from their upstream source so they stay updatable. Reads
-  the library's skills/ folder and favorites.json, asks which skills to install
-  and at which scope,
-  then installs them with the `skills` CLI (`npx skills add`). Use whenever the
+  the library's skills/ folder and external-skills.json, asks which skills to
+  install and at which scope, then installs them with the `skills` CLI
+  (`npx skills add`). Use whenever the
   user types /install-skills, asks to "install my skills", "set up my skills in
-  this repo", "add my favorite skills", "which skills can I install", or wants to
+  this repo", "add my external skills", "which skills can I install", or wants to
   pick skills from this library to add to a repository or their user config.
 ---
 
 # Install Skills
 
 Install a chosen subset of a skill library — its own skills plus its linked
-third-party favorites — into a repository (project scope) or for every project
+external (third-party) skills — into a repository (project scope) or for every project
 (user scope). The catalog is the library's `skills/` folder plus its
-`favorites.json`. Upstream repos are the source of truth, so installs are always
+`external-skills.json`. Upstream repos are the source of truth, so installs are always
 fresh and `npx skills update` keeps them current.
 
 The installer is the [`skills` CLI](https://github.com/vercel-labs/skills)
@@ -40,14 +40,14 @@ The library is `FurkanEdizkan/My-Skills` unless the user passed another
   of each `skills/*/SKILL.md`.
 - Otherwise: `npx skills add <owner>/<repo> --list`.
 
-**Favorites.** Read `favorites.json` at the library root. Use the local file if
+**External skills.** Read `external-skills.json` at the library root. Use the local file if
 you're in a clone. Otherwise fetch it:
-`gh api repos/<owner>/<repo>/contents/favorites.json -H "Accept: application/vnd.github.raw"`
-or `curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/favorites.json`.
-No file means no favorites.
+`gh api repos/<owner>/<repo>/contents/external-skills.json -H "Accept: application/vnd.github.raw"`
+or `curl -fsSL https://raw.githubusercontent.com/<owner>/<repo>/main/external-skills.json`.
+No file means no external skills.
 
 ```json
-{ "favorites": [
+{ "skills": [
   { "name": "impeccable",            // skill name, passed to --skill
     "category": "design",            // groups the choices
     "source": "pbakaus/impeccable",  // npx skills add source; null = link-only
@@ -68,13 +68,13 @@ rows that are already present so the user doesn't reinstall them by accident.
 
 Use **AskUserQuestion** with `multiSelect: true`:
 
-- Group options as **My skills** and **Favorites** (by `category`). Use each
+- Group options as **My skills** and **External skills** (by `category`). Use each
   skill's one-line purpose as the option description, and mark the ones that
   are already installed.
 - The tool allows **4 options per question** and **4 questions per call**.
   Split a larger group across several questions (e.g. "My skills (1/2)").
 - **Large catalogs (more than 16 skills):** ask in two steps. First ask which
-  groups (My skills, or each favorites category) to look at. Then ask about the
+  groups (My skills, or each external category) to look at. Then ask about the
   skills in those groups, using as many calls as needed. Alternatively, print a
   numbered list and have the user reply with numbers.
 
@@ -95,13 +95,13 @@ Run one command per source, with every chosen skill from that source:
 # the library's own skills
 npx skills add <owner>/<repo> --skill <a> --skill <b> -a claude-code -y [-g]
 
-# each favorite
+# each external skill
 npx skills add <install-source> --skill <name> -a claude-code -y [-g]
 ```
 
 - Install to other agents too (`-a '*'` or `-a claude-code -a cursor`) only if
   the user asks.
-- **Link-only favorites** (`source: null`): do not guess an install. Show the
+- **Link-only external skills** (`source: null`): do not guess an install. Show the
   `url` and `notes`, and offer to follow the upstream's own install steps. Run
   them only if the user agrees.
 - **No Node / `npx`**: fall back to a plain copy — `git clone --depth 1

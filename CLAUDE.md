@@ -19,9 +19,9 @@ claude plugin validate .    # validates .claude-plugin/marketplace.json (and the
 - **`version`, `description`, and `keywords` are duplicated** between `plugin.json` and the plugin entry in `marketplace.json`. Keep them in sync; bump `version` in both whenever a skill is added or changed so installs pick up the update.
 - Installed via the marketplace, skills are invoked as `/skills:<name>`; copied as a single folder, as `/<name>`. Every skill folder must therefore stay self-contained (no cross-folder file references).
 
-## Favorite (third-party) skills
+## External skills
 
-Favorites are **link-only** entries in `favorites.json` (`name`, `category`, `source` for `npx skills add` or `null`, `url`, `description`, optional `notes`). They are never copied into the repo. `skills/install-skills` reads that file plus `skills/*/SKILL.md` frontmatter as its catalog, so keep the field names stable. Adding a favorite is a `favorites.json`-only `chore:` change with no version bump.
+External skills are **link-only** entries in `external-skills.json` (`name`, `category`, `source` for `npx skills add` or `null`, `url`, `description`, optional `notes`). They are never copied into the repo. `skills/install-skills` reads that file plus `skills/*/SKILL.md` frontmatter as its catalog, so keep the field names stable. Adding an external skill is an `external-skills.json`-only `chore:` change with no version bump.
 
 ## Rules for skill content
 

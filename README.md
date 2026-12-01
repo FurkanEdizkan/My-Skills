@@ -23,12 +23,12 @@ installs with one command (see [Install](#install)).
 | [create-github-issue](skills/create-github-issue/SKILL.md) | Turn a plan into tracked GitHub work — one issue per task (templated, labelled, assigned), a branch cut from the integration branch, a running comment log, pre-PR checks, and a PR back into the integration branch. | Creating issues for a set of tasks, tracking a plan as issues, or running the plan→issue→branch→PR workflow with a detailed work log. |
 | [three-tier-git-flow](skills/three-tier-git-flow/SKILL.md) | Set up a three-trunk, promote-upward workflow — `dev → test → main` — with protected `test`/`main` that only accept the tier below, per-tier CI/CD (essential → full coverage + test release → release + deploy), and an auto-opened `test → main` promotion PR. | Designing or adopting a dev/test/main (staging/production) branching model, locking main/test, configuring three-trunk branch protection, or wiring release-tag automation. |
 | [version-tracking](skills/version-tracking/SKILL.md) | Keep the version in a repo-root `VERSION` file (starts at `0.0.1`), bump the patch on every commit, suggest minor/major releases when a change or the project's maturity warrants it (`0.0.x → 0.1.0`, `0.x → 1.0.0`, breaking → next major), respect hand edits, and cut each release with a templated `CHANGELOG.md` entry and a detailed annotated tag. Ships a stdlib-Python helper and changelog/tag templates. | Committing in a repo with a `VERSION` file, setting up versioning, deciding a bump or 1.0.0 readiness, cutting/tagging a release, or writing release notes. |
-| [install-skills](skills/install-skills/SKILL.md) | Interactive installer: asks which of these skills and the [favorites](#favorite-skills-third-party) to install and at which scope (project or user), then installs them from source with the [`skills` CLI](https://github.com/vercel-labs/skills) so they stay updatable. | Setting up a repo (or your user config) with a chosen subset of these skills and favorites — `/install-skills`. |
+| [install-skills](skills/install-skills/SKILL.md) | Interactive installer: asks which of these skills and the [external skills](#external-skills) to install and at which scope (project or user), then installs them from source with the [`skills` CLI](https://github.com/vercel-labs/skills) so they stay updatable. | Setting up a repo (or your user config) with a chosen subset of these skills and external skills — `/install-skills`. |
 
-## Favorite skills (third-party)
+## External skills
 
 Skills by other authors that we like are listed in
-[`favorites.json`](favorites.json). They are **linked, not copied**: each one
+[`external-skills.json`](external-skills.json). They are **linked, not copied**: each one
 installs straight from its upstream repo, so you always get the latest version,
 and `npx skills update` refreshes it. `install-skills` offers them alongside the
 skills above.
@@ -91,12 +91,12 @@ came from so updates are one command:
 
 ```bash
 npx skills add FurkanEdizkan/My-Skills          # pick skills (add -g for user-level)
-npx skills add pbakaus/impeccable               # a favorite, straight from upstream
+npx skills add pbakaus/impeccable               # an external skill, straight from upstream
 npx skills update                               # refresh everything from upstream
 ```
 
 For a guided flow that covers both these skills and the
-[favorites](#favorite-skills-third-party), install the installer once at user
+[external skills](#external-skills), install the installer once at user
 level, then run `/install-skills` in any repo:
 
 ```bash
@@ -112,7 +112,7 @@ npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code 
 skills/
   <skill-name>/
     SKILL.md         # frontmatter (name, description) + instructions
-favorites.json       # linked third-party skills (installed from upstream)
+external-skills.json       # linked third-party skills (installed from upstream)
 README.md
 LICENSE
 ```
@@ -134,13 +134,13 @@ can be copied out as in [Option B](#option-b--copy-a-single-skill-folder).
    `marketplace.json`) so installs pick up the change.
 5. Commit it on its own: `feat: add <skill-name> skill`.
 
-### Adding a favorite
+### Adding an external skill
 
-Add an entry to [`favorites.json`](favorites.json). Check its `source` with
+Add an entry to [`external-skills.json`](external-skills.json). Check its `source` with
 `npx skills add <source> --list`. If it can't be installed that way, use
 `"source": null` and put the install steps in `notes`. Nothing in the plugin
 changes, so no version bump is needed. Commit as
-`chore: add <name> to favorites`.
+`chore: add <name> to external skills`.
 
 ## License
 
