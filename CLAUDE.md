@@ -19,6 +19,10 @@ claude plugin validate .    # validates .claude-plugin/marketplace.json (and the
 - **`version`, `description`, and `keywords` are duplicated** between `plugin.json` and the plugin entry in `marketplace.json`. Keep them in sync; bump `version` in both whenever a skill is added or changed so installs pick up the update.
 - Installed via the marketplace, skills are invoked as `/skills:<name>`; copied as a single folder, as `/<name>`. Every skill folder must therefore stay self-contained (no cross-folder file references).
 
+## Favorite (third-party) skills
+
+Favorites are **link-only** rows in README's *Favorite skills (third-party)* table. They are never copied into the repo. `skills/install-skills` parses that table and the *Available skills* table as its catalog, so keep both tables' columns and headings intact. Adding a favorite is a README-only `docs:` change with no version bump.
+
 ## Rules for skill content
 
 - Skills must stay **generalized / project-agnostic**: describe the general practice and explicitly defer to the consuming repo's own conventions (`CONTRIBUTING.md`, lint/commitlint config, existing style) when present. Repo-specific detail belongs in the consuming project, not here.

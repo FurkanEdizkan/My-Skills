@@ -25,6 +25,21 @@ installs with one command (see [Install](#install)).
 | [version-tracking](skills/version-tracking/SKILL.md) | Keep the version in a repo-root `VERSION` file (starts at `0.0.1`), bump the patch on every commit, suggest minor/major releases when a change or the project's maturity warrants it (`0.0.x → 0.1.0`, `0.x → 1.0.0`, breaking → next major), respect hand edits, and cut each release with a templated `CHANGELOG.md` entry and a detailed annotated tag. Ships a stdlib-Python helper and changelog/tag templates. | Committing in a repo with a `VERSION` file, setting up versioning, deciding a bump or 1.0.0 readiness, cutting/tagging a release, or writing release notes. |
 | [install-skills](skills/install-skills/SKILL.md) | Interactive installer: reads this README's catalog, asks which of these skills and the [favorites](#favorite-skills-third-party) to install and at which scope (project or user), then installs them from source with the [`skills` CLI](https://github.com/vercel-labs/skills) so they stay updatable. | Setting up a repo (or your user config) with a chosen subset of these skills and favorites — `/install-skills`. |
 
+## Favorite skills (third-party)
+
+Skills by other authors that we like. They are **linked, not copied**: each one
+installs straight from its upstream repo, so you always get the latest version,
+and `npx skills update` refreshes it. `install-skills` offers these alongside
+the skills above.
+
+**Install source** is what you pass to `npx skills add`. `—` means the skill
+can't be installed that way (link only). Its own install steps go in **Notes**.
+
+| Skill | Upstream | What it does | Install source | Notes |
+| ----- | -------- | ------------ | -------------- | ----- |
+| impeccable | [impeccable.style](https://impeccable.style/) · [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Frontend design and UX: design, critique, audit, and polish interfaces (hierarchy, layout, typography, color, motion, accessibility, design systems). | `pbakaus/impeccable` | — |
+| graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Turns any input (code, docs, papers, images, videos) into a queryable knowledge graph with community detection, a report, and query/path/explain tools. | `Graphify-Labs/graphify` | The skill drives graphify's Python package; install it per the upstream README. |
+
 ## Install
 
 ### Option A — plugin marketplace (recommended)
@@ -67,6 +82,26 @@ cp -r ~/src/My-Skills/skills/conventional-commits /path/to/project/.claude/skill
 Copied this way the skill is invoked by its bare name (e.g.
 `/conventional-commits`). Reload Claude Code so it picks up the new skill.
 
+### Option C — pick skills with the `skills` CLI
+
+The [`skills` CLI](https://github.com/vercel-labs/skills) (Node.js) shows an
+interactive picker, installs from source, and keeps track of where each skill
+came from so updates are one command:
+
+```bash
+npx skills add FurkanEdizkan/My-Skills          # pick skills (add -g for user-level)
+npx skills add pbakaus/impeccable               # a favorite, straight from upstream
+npx skills update                               # refresh everything from upstream
+```
+
+For a guided flow that covers both these skills and the
+[favorites](#favorite-skills-third-party), install the installer once at user
+level, then run `/install-skills` in any repo:
+
+```bash
+npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code -y
+```
+
 ## Layout
 
 ```text
@@ -96,6 +131,14 @@ can be copied out as in [Option B](#option-b--copy-a-single-skill-folder).
 4. Bump `version` in `.claude-plugin/plugin.json` (and the matching entry in
    `marketplace.json`) so installs pick up the change.
 5. Commit it on its own: `feat: add <skill-name> skill`.
+
+### Adding a favorite
+
+Add a row to [Favorite skills](#favorite-skills-third-party): upstream link,
+what it does, its `npx skills add` source (check with
+`npx skills add <source> --list`), or `—` plus install steps in Notes if it
+can't be installed that way. Nothing in the plugin changes, so no version bump
+is needed. Commit as `docs: add <name> to favorite skills`.
 
 ## License
 
