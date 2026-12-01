@@ -145,6 +145,123 @@
       "url": "https://github.com/multica-ai/andrej-karpathy-skills",
       "description": "Guidelines for better coding-agent behavior, derived from Andrej Karpathy's observations on common LLM coding pitfalls.",
       "notes": "The upstream repo has no license and was last updated in 2026-04."
+    },
+    {
+      "name": "wshobson-database",
+      "category": "database",
+      "source": "wshobson/agents",
+      "skills": ["postgresql-table-design", "sql-optimization-patterns", "database-migration"],
+      "url": "https://github.com/wshobson/agents",
+      "description": "From wshobson/agents: PostgreSQL table design, SQL query optimization, and database migration patterns."
+    },
+    {
+      "name": "supabase",
+      "category": "database",
+      "source": "supabase/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/supabase/agent-skills",
+      "description": "Official Supabase skills: working with the Supabase platform, plus Postgres best practices."
+    },
+    {
+      "name": "prisma",
+      "category": "database",
+      "source": "prisma/skills",
+      "skills": ["*"],
+      "url": "https://github.com/prisma/skills",
+      "description": "Official Prisma skills: ORM setup, client API, CLI, Prisma Postgres, driver adapters, and upgrades (including v7)."
+    },
+    {
+      "name": "mongodb",
+      "category": "database",
+      "source": "mongodb/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/mongodb/agent-skills",
+      "description": "Official MongoDB skills: connections, schema design, query optimization, Atlas Search and AI, stream processing, and MCP setup."
+    },
+    {
+      "name": "redis",
+      "category": "database",
+      "source": "redis/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/redis/agent-skills",
+      "description": "Official Redis skills: core usage, connections, clustering, search, security, observability, semantic cache, and agent memory."
+    },
+    {
+      "name": "neon",
+      "category": "database",
+      "source": "neondatabase/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/neondatabase/agent-skills",
+      "description": "Official Neon skills: serverless Postgres, auth, functions, object storage, realtime, and the AI gateway."
+    },
+    {
+      "name": "wshobson-kubernetes",
+      "category": "deployment",
+      "source": "wshobson/agents",
+      "skills": ["k8s-manifest-generator", "k8s-security-policies", "helm-chart-scaffolding", "gitops-workflow", "secrets-management"],
+      "url": "https://github.com/wshobson/agents",
+      "description": "From wshobson/agents: Kubernetes manifests and security policies, Helm chart scaffolding, GitOps workflows, and secrets management."
+    },
+    {
+      "name": "wshobson-architecture",
+      "category": "architecture",
+      "source": "wshobson/agents",
+      "skills": ["architecture-patterns", "microservices-patterns", "api-design-principles"],
+      "url": "https://github.com/wshobson/agents",
+      "description": "From wshobson/agents: architecture patterns, microservices patterns, and API design principles."
+    },
+    {
+      "name": "archify",
+      "category": "architecture",
+      "source": "tt-a1i/archify",
+      "skills": ["*"],
+      "url": "https://github.com/tt-a1i/archify",
+      "description": "Turn an idea, plan, codebase or pull request into an interactive diagram or a one-page answer.",
+      "notes": "Its scripts run on Node. No other install is needed."
+    },
+    {
+      "name": "strix",
+      "category": "security",
+      "source": "usestrix/strix",
+      "skills": ["*"],
+      "url": "https://github.com/usestrix/strix",
+      "description": "AI penetration testing: OWASP Top 10, API and web-app testing, finding and fixing vulnerabilities in code, and CI security scans.",
+      "notes": "Drives the Strix CLI. Running it yourself needs Docker and your own LLM key; the managed cloud option needs neither. The penetration-testing-with-strix skill covers setup."
+    },
+    {
+      "name": "openai-security",
+      "category": "security",
+      "source": "openai/skills",
+      "skills": ["security-threat-model", "security-best-practices", "security-ownership-map"],
+      "url": "https://github.com/openai/skills",
+      "description": "OpenAI's security skills, picked: threat modeling, security best practices, and a security ownership map.",
+      "notes": "The upstream repo has no license."
+    },
+    {
+      "name": "chrome-devtools",
+      "category": "browser",
+      "source": "ChromeDevTools/chrome-devtools-mcp",
+      "skills": ["*"],
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Official Chrome DevTools skills: page debugging, accessibility, LCP performance, memory leaks, cookies, and DevTools CLI automation.",
+      "notes": "Most skills use the chrome-devtools MCP server (npx -y chrome-devtools-mcp@latest). Alternatively, install the Claude plugin, which bundles both: /plugin marketplace add ChromeDevTools/chrome-devtools-mcp, then /plugin install chrome-devtools-mcp@chrome-devtools-plugins"
+    },
+    {
+      "name": "openai-github",
+      "category": "utilities",
+      "source": "openai/skills",
+      "skills": ["gh-fix-ci", "gh-address-comments"],
+      "url": "https://github.com/openai/skills",
+      "description": "Fix failing GitHub Actions CI and address PR review comments using the gh CLI.",
+      "notes": "Needs the gh CLI logged in (gh auth login) with repo and workflow scopes. The upstream repo has no license."
+    },
+    {
+      "name": "wshobson-utilities",
+      "category": "utilities",
+      "source": "wshobson/agents",
+      "skills": ["bash-defensive-patterns", "incident-runbook-templates"],
+      "url": "https://github.com/wshobson/agents",
+      "description": "From wshobson/agents: defensive bash scripting patterns and incident runbook templates."
     }
   ]
 }
