@@ -77,6 +77,74 @@
       "url": "https://claudemarketplaces.com/skills/inference-sh/skills/ai-video-generation",
       "description": "Generate AI videos (Veo, Seedance and other models) through the inference.sh CLI.",
       "notes": "Requires the inference.sh CLI (belt) and an account: https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md"
+    },
+    {
+      "name": "hyperframes",
+      "category": "video",
+      "source": "heygen-com/hyperframes",
+      "skills": ["*"],
+      "full_depth": true,
+      "url": "https://hyperframes.heygen.com",
+      "description": "HeyGen's HTML-to-video toolkit: write HTML, render video. Compositions, GSAP animation, captions, voiceovers, media, Figma, slideshows, Remotion ports, and reverse-engineering any video.",
+      "notes": "Skills sit in nested folders, so installs need --full-depth. Also available as a Claude plugin: claude plugin marketplace add heygen-com/hyperframes"
+    },
+    {
+      "name": "higgsfield",
+      "category": "media",
+      "source": "higgsfield-ai/skills",
+      "skills": ["*"],
+      "url": "https://github.com/higgsfield-ai/skills",
+      "description": "Official Higgsfield skills: image and video generation, Soul ID characters, product photoshoots, video explainers, faceless videos, thumbnails, brand kits and websites.",
+      "notes": "Needs the Higgsfield CLI and an account: curl -fsSL https://raw.githubusercontent.com/higgsfield-ai/cli/main/install.sh | sh (or brew install higgsfield-ai/tap/higgsfield)"
+    },
+    {
+      "name": "blender-mcp",
+      "category": "3d",
+      "source": null,
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "description": "Control Blender from the agent: create and modify objects, materials and scenes, and run Python inside Blender.",
+      "notes": "Not a skill: an MCP server plus a Blender add-on. Setup: uvx mcp-for-blender setup. Or manually: uvx mcp-for-blender install-addon, enable 'Interface: MCP for Blender' in Blender > Preferences > Add-ons, then claude mcp add blender uvx mcp-for-blender. It runs arbitrary Python in Blender with no sandbox."
+    },
+    {
+      "name": "addy-agent-skills",
+      "category": "workflow",
+      "source": "addyosmani/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/addyosmani/agent-skills",
+      "description": "Production-grade engineering skills: spec-driven development, planning, TDD, debugging, code review, security hardening, performance, ADRs, CI/CD and shipping."
+    },
+    {
+      "name": "vercel-agent-skills",
+      "category": "frontend",
+      "source": "vercel-labs/agent-skills",
+      "skills": ["*"],
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "description": "Vercel's skills: React and Next.js best practices, composition patterns, view transitions, React Native, web design guidelines, and deploying to Vercel."
+    },
+    {
+      "name": "anthropic-skills",
+      "category": "coding",
+      "source": "anthropics/skills",
+      "skills": ["frontend-design", "webapp-testing", "mcp-builder"],
+      "url": "https://github.com/anthropics/skills",
+      "description": "Anthropic's official skills, picked: frontend-design (distinctive, production-grade UI), webapp-testing (Playwright-based testing of local web apps) and mcp-builder (building MCP servers)."
+    },
+    {
+      "name": "caveman",
+      "category": "code-quality",
+      "source": "JuliusBrussee/caveman",
+      "skills": ["*"],
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "description": "Terse 'caveman' output that cuts tokens, plus compression, safe-refactor, surgical-patch, investigate-first and verify-and-stop skills.",
+      "notes": "Also ships an optional local proxy; see the upstream README."
+    },
+    {
+      "name": "karpathy-guidelines",
+      "category": "code-quality",
+      "source": "multica-ai/andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "description": "Guidelines for better coding-agent behavior, derived from Andrej Karpathy's observations on common LLM coding pitfalls.",
+      "notes": "The upstream repo has no license and was last updated in 2026-04."
     }
   ]
 }
