@@ -108,6 +108,25 @@ level, then run `/install-skills` in any repo:
 npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code -y
 ```
 
+### Option D — terminal picker (no agent needed)
+
+A stdlib-Python picker lists these skills and the external skills (catalog
+fetched live from GitHub), asks which to install and at which scope, and runs
+`npx skills add` for you. Run it from the repository you want to install into:
+
+```bash
+python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py)
+python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py) --dry-run   # show the commands only
+```
+
+Handy as a shell function in `~/.zshrc` / `~/.bashrc`:
+
+```bash
+myskills() { python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py) "$@"; }
+```
+
+Then `cd` into any repo and run `myskills` (or `myskills path/to/repo`).
+
 ## Layout
 
 ```text

@@ -29,6 +29,10 @@ ask the questions and pass explicit flags.
 > works in any repo:
 > `npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code -y`
 
+> **Without an agent:** `scripts/install.py` in this skill folder does the same
+> flow as a terminal picker (stdlib Python; `--dry-run` shows the commands,
+> `--self-test` checks its logic). Run it from the target repo.
+
 ## 1. Load the catalog
 
 The library is `FurkanEdizkan/My-Skills` unless the user passed another
