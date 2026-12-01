@@ -8,12 +8,75 @@
       "description": "Frontend design and UX: design, critique, audit and polish interfaces (hierarchy, layout, typography, color, motion, accessibility, design systems)."
     },
     {
+      "name": "design-taste-frontend",
+      "category": "design",
+      "source": "Leonxlnx/taste-skill",
+      "url": "https://www.tasteskill.dev/",
+      "description": "Design taste for frontend work: references and rules that avoid generic layouts, with results checked in a browser at desktop, tablet and phone widths.",
+      "notes": "Requires Node 22+ and Chrome, Edge or Chromium."
+    },
+    {
+      "name": "superpowers",
+      "category": "workflow",
+      "source": "obra/superpowers",
+      "skills": ["*"],
+      "url": "https://github.com/obra/superpowers",
+      "description": "Agentic dev-workflow pack: brainstorming, writing and executing plans, TDD, systematic debugging, subagent-driven development, code review, git worktrees, verification before completion."
+    },
+    {
+      "name": "mattpocock-skills",
+      "category": "workflow",
+      "source": "mattpocock/skills",
+      "skills": ["*"],
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Matt Pocock's skill collection: TDD, diagnosing bugs, domain modeling, specs and tickets, PRs, codebase architecture, handoffs, writing for agents, and more."
+    },
+    {
+      "name": "ponytail",
+      "category": "code-quality",
+      "source": "DietrichGebert/ponytail",
+      "skills": ["*"],
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Forces the laziest solution that works (YAGNI, stdlib and native first), plus over-engineering review, whole-repo audit and shortcut-debt ledger skills."
+    },
+    {
+      "name": "agent-browser",
+      "category": "browser",
+      "source": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser/blob/main/skills/agent-browser/SKILL.md",
+      "description": "Browser automation CLI for agents: navigate, fill forms, click, screenshot, scrape, test web apps, and automate Electron apps.",
+      "notes": "Needs the CLI: npm i -g agent-browser && agent-browser install"
+    },
+    {
+      "name": "playwright-cli",
+      "category": "browser",
+      "source": "microsoft/playwright-cli",
+      "url": "https://playwright.dev/",
+      "description": "Drive a real browser with Playwright from the agent: navigate, interact, snapshot and test web pages.",
+      "notes": "Needs Playwright 1.59+ (npx playwright cli) or the global CLI: npm install -g @playwright/cli@latest"
+    },
+    {
       "name": "graphify",
       "category": "knowledge",
       "source": "Graphify-Labs/graphify",
       "url": "https://github.com/Graphify-Labs/graphify",
       "description": "Turn any input (code, docs, papers, images, videos) into a queryable knowledge graph with community detection, a report, and query/path/explain tools.",
       "notes": "The skill drives graphify's Python package; install it per the upstream README."
+    },
+    {
+      "name": "find-skills",
+      "category": "meta",
+      "source": "vercel-labs/skills",
+      "url": "https://claudemarketplaces.com/skills/vercel-labs/skills/find-skills",
+      "description": "Discover and install skills from the open agent-skills ecosystem (npx skills find)."
+    },
+    {
+      "name": "ai-video-generation",
+      "category": "media",
+      "source": "inference-sh/skills",
+      "url": "https://claudemarketplaces.com/skills/inference-sh/skills/ai-video-generation",
+      "description": "Generate AI videos (Veo, Seedance and other models) through the inference.sh CLI.",
+      "notes": "Requires the inference.sh CLI (belt) and an account: https://raw.githubusercontent.com/inference-sh/skills/refs/heads/main/cli-install.md"
     }
   ]
 }
