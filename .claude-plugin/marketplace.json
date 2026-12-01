@@ -9,8 +9,8 @@
     {
       "name": "skills",
       "source": "./",
-      "description": "Generalized dev-practice skills: Conventional Commits, Conventional Branches, modular (typed input -> typed output) service units, a plan->issue->branch->PR GitHub workflow, a three-tier (dev -> test -> main) promotion git workflow, and VERSION-file tracking with suggested minor/major bumps, changelogs and release tags. Language-agnostic; defers to each repo's own conventions.",
-      "version": "1.2.0",
+      "description": "Generalized dev-practice skills: Conventional Commits, Conventional Branches, modular (typed input -> typed output) service units, a plan->issue->branch->PR GitHub workflow, a three-tier (dev -> test -> main) promotion git workflow, VERSION-file tracking with suggested minor/major bumps, changelogs and release tags, and an interactive installer for these plus curated third-party favorites. Language-agnostic; defers to each repo's own conventions.",
+      "version": "1.3.0",
       "keywords": [
         "git",
         "commits",
@@ -29,7 +29,9 @@
         "promotion",
         "semver",
         "changelog",
-        "versioning"
+        "versioning",
+        "installer",
+        "skills-cli"
       ],
       "category": "development"
     }
