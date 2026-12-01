@@ -23,22 +23,23 @@ installs with one command (see [Install](#install)).
 | [create-github-issue](skills/create-github-issue/SKILL.md) | Turn a plan into tracked GitHub work — one issue per task (templated, labelled, assigned), a branch cut from the integration branch, a running comment log, pre-PR checks, and a PR back into the integration branch. | Creating issues for a set of tasks, tracking a plan as issues, or running the plan→issue→branch→PR workflow with a detailed work log. |
 | [three-tier-git-flow](skills/three-tier-git-flow/SKILL.md) | Set up a three-trunk, promote-upward workflow — `dev → test → main` — with protected `test`/`main` that only accept the tier below, per-tier CI/CD (essential → full coverage + test release → release + deploy), and an auto-opened `test → main` promotion PR. | Designing or adopting a dev/test/main (staging/production) branching model, locking main/test, configuring three-trunk branch protection, or wiring release-tag automation. |
 | [version-tracking](skills/version-tracking/SKILL.md) | Keep the version in a repo-root `VERSION` file (starts at `0.0.1`), bump the patch on every commit, suggest minor/major releases when a change or the project's maturity warrants it (`0.0.x → 0.1.0`, `0.x → 1.0.0`, breaking → next major), respect hand edits, and cut each release with a templated `CHANGELOG.md` entry and a detailed annotated tag. Ships a stdlib-Python helper and changelog/tag templates. | Committing in a repo with a `VERSION` file, setting up versioning, deciding a bump or 1.0.0 readiness, cutting/tagging a release, or writing release notes. |
-| [install-skills](skills/install-skills/SKILL.md) | Interactive installer: reads this README's catalog, asks which of these skills and the [favorites](#favorite-skills-third-party) to install and at which scope (project or user), then installs them from source with the [`skills` CLI](https://github.com/vercel-labs/skills) so they stay updatable. | Setting up a repo (or your user config) with a chosen subset of these skills and favorites — `/install-skills`. |
+| [install-skills](skills/install-skills/SKILL.md) | Interactive installer: asks which of these skills and the [favorites](#favorite-skills-third-party) to install and at which scope (project or user), then installs them from source with the [`skills` CLI](https://github.com/vercel-labs/skills) so they stay updatable. | Setting up a repo (or your user config) with a chosen subset of these skills and favorites — `/install-skills`. |
 
 ## Favorite skills (third-party)
 
-Skills by other authors that we like. They are **linked, not copied**: each one
+Skills by other authors that we like are listed in
+[`favorites.json`](favorites.json). They are **linked, not copied**: each one
 installs straight from its upstream repo, so you always get the latest version,
-and `npx skills update` refreshes it. `install-skills` offers these alongside
-the skills above.
+and `npx skills update` refreshes it. `install-skills` offers them alongside the
+skills above.
 
-**Install source** is what you pass to `npx skills add`. `—` means the skill
-can't be installed that way (link only). Its own install steps go in **Notes**.
+```json
+{ "name": "impeccable", "category": "design", "source": "pbakaus/impeccable",
+  "url": "https://impeccable.style/", "description": "...", "notes": "optional" }
+```
 
-| Skill | Upstream | What it does | Install source | Notes |
-| ----- | -------- | ------------ | -------------- | ----- |
-| impeccable | [impeccable.style](https://impeccable.style/) · [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Frontend design and UX: design, critique, audit, and polish interfaces (hierarchy, layout, typography, color, motion, accessibility, design systems). | `pbakaus/impeccable` | — |
-| graphify | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | Turns any input (code, docs, papers, images, videos) into a queryable knowledge graph with community detection, a report, and query/path/explain tools. | `Graphify-Labs/graphify` | The skill drives graphify's Python package; install it per the upstream README. |
+`source` is what you pass to `npx skills add`. Set it to `null` for a skill that
+can't be installed that way (link only), and put its install steps in `notes`.
 
 ## Install
 
@@ -111,6 +112,7 @@ npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code 
 skills/
   <skill-name>/
     SKILL.md         # frontmatter (name, description) + instructions
+favorites.json       # linked third-party skills (installed from upstream)
 README.md
 LICENSE
 ```
@@ -134,11 +136,11 @@ can be copied out as in [Option B](#option-b--copy-a-single-skill-folder).
 
 ### Adding a favorite
 
-Add a row to [Favorite skills](#favorite-skills-third-party): upstream link,
-what it does, its `npx skills add` source (check with
-`npx skills add <source> --list`), or `—` plus install steps in Notes if it
-can't be installed that way. Nothing in the plugin changes, so no version bump
-is needed. Commit as `docs: add <name> to favorite skills`.
+Add an entry to [`favorites.json`](favorites.json). Check its `source` with
+`npx skills add <source> --list`. If it can't be installed that way, use
+`"source": null` and put the install steps in `notes`. Nothing in the plugin
+changes, so no version bump is needed. Commit as
+`chore: add <name> to favorites`.
 
 ## License
 

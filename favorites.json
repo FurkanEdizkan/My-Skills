@@ -1,0 +1,19 @@
+{
+  "favorites": [
+    {
+      "name": "impeccable",
+      "category": "design",
+      "source": "pbakaus/impeccable",
+      "url": "https://impeccable.style/",
+      "description": "Frontend design and UX: design, critique, audit and polish interfaces (hierarchy, layout, typography, color, motion, accessibility, design systems)."
+    },
+    {
+      "name": "graphify",
+      "category": "knowledge",
+      "source": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "description": "Turn any input (code, docs, papers, images, videos) into a queryable knowledge graph with community detection, a report, and query/path/explain tools.",
+      "notes": "The skill drives graphify's Python package; install it per the upstream README."
+    }
+  ]
+}
