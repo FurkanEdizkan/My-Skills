@@ -53,7 +53,11 @@ No file means no external skills.
     "source": "pbakaus/impeccable",  // npx skills add source; null = link-only
     "url": "https://impeccable.style/",
     "description": "one line",
-    "notes": "optional: prerequisites or manual install steps" }
+    "notes": "optional: prerequisites or manual install steps" },
+  { "name": "superpowers",           // a pack: name is just a label
+    "source": "obra/superpowers",
+    "skills": ["*"],                 // optional; default [name]; "*" = whole pack
+    "...": "..." }
 ] }
 ```
 
@@ -77,6 +81,10 @@ Use **AskUserQuestion** with `multiSelect: true`:
   groups (My skills, or each external category) to look at. Then ask about the
   skills in those groups, using as many calls as needed. Alternatively, print a
   numbered list and have the user reply with numbers.
+- **Packs** (`"skills": ["*"]`) are a single option. If the user picks one, ask
+  whether they want **the whole pack** or **only some of its skills**. For the
+  second, list the pack with `npx skills add <source> --list`, then let the
+  user pick from it.
 
 Then ask a single-select **scope** question:
 
@@ -95,8 +103,11 @@ Run one command per source, with every chosen skill from that source:
 # the library's own skills
 npx skills add <owner>/<repo> --skill <a> --skill <b> -a claude-code -y [-g]
 
-# each external skill
+# each external entry: --skill for each name in `skills` (default: name)
 npx skills add <install-source> --skill <name> -a claude-code -y [-g]
+
+# a whole pack
+npx skills add <install-source> --skill '*' -a claude-code -y [-g]
 ```
 
 - Install to other agents too (`-a '*'` or `-a claude-code -a cursor`) only if

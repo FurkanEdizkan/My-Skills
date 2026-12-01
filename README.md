@@ -40,6 +40,9 @@ skills above.
 
 `source` is what you pass to `npx skills add`. Set it to `null` for a skill that
 can't be installed that way (link only), and put its install steps in `notes`.
+For a repo of many skills, add `"skills": ["*"]` to list it as one pack. The
+installer then asks whether you want the whole pack or only some of its skills.
+`skills` can also name specific skills; it defaults to `[name]`.
 
 ## Install
 

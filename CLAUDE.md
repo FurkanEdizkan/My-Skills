@@ -21,7 +21,7 @@ claude plugin validate .    # validates .claude-plugin/marketplace.json (and the
 
 ## External skills
 
-External skills are **link-only** entries in `external-skills.json` (`name`, `category`, `source` for `npx skills add` or `null`, `url`, `description`, optional `notes`). They are never copied into the repo. `skills/install-skills` reads that file plus `skills/*/SKILL.md` frontmatter as its catalog, so keep the field names stable. Adding an external skill is an `external-skills.json`-only `chore:` change with no version bump.
+External skills are **link-only** entries in `external-skills.json` (`name`, `category`, `source` for `npx skills add` or `null`, `url`, `description`, optional `notes`, optional `skills`: default `[name]`, `["*"]` = whole pack). They are never copied into the repo. `skills/install-skills` reads that file plus `skills/*/SKILL.md` frontmatter as its catalog, so keep the field names stable. Adding an external skill is an `external-skills.json`-only `chore:` change with no version bump.
 
 ## Rules for skill content
 
