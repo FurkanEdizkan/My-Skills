@@ -110,22 +110,27 @@ npx skills add FurkanEdizkan/My-Skills --skill install-skills -g -a claude-code 
 
 ### Option D — terminal picker (no agent needed)
 
-A stdlib-Python picker lists these skills and the external skills (catalog
-fetched live from GitHub), asks which to install and at which scope, and runs
-`npx skills add` for you. Run it from the repository you want to install into:
+A dependency-free Node picker (Node is already required by `npx skills`)
+lists these skills and the external skills (catalog fetched live from GitHub),
+lets you pick one, several, ranges or `all`, asks the scope, and runs
+`npx skills add` for you. `/install-skills` uses the same script, so the list
+and selection format are identical. Run it from the repository you want to
+install into:
 
 ```bash
-python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py)
-python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py) --dry-run   # show the commands only
+node -e "$(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.cjs)" --                      # interactive
+node -e "$(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.cjs)" -- --list               # just the numbered list
+node -e "$(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.cjs)" -- --pick "1 3 5-7 superpowers" --global
+node -e "$(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.cjs)" -- --pick all --dry-run # show the commands only
 ```
 
-Handy as a shell function in `~/.zshrc` / `~/.bashrc`:
+The `--` is required. As a shell function in `~/.zshrc` / `~/.bashrc`:
 
 ```bash
-myskills() { python3 <(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.py) "$@"; }
+myskills() { node -e "$(curl -fsSL https://raw.githubusercontent.com/FurkanEdizkan/My-Skills/main/skills/install-skills/scripts/install.cjs)" -- "$@"; }
 ```
 
-Then `cd` into any repo and run `myskills` (or `myskills path/to/repo`).
+Then `cd` into any repo and run `myskills` (or `myskills --pick all path/to/repo`).
 
 ## Layout
 
