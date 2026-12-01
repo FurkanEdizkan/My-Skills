@@ -42,7 +42,9 @@ skills above.
 can't be installed that way (link only), and put its install steps in `notes`.
 For a repo of many skills, add `"skills": ["*"]` to list it as one pack. The
 installer then asks whether you want the whole pack or only some of its skills.
-`skills` can also name specific skills; it defaults to `[name]`.
+`skills` can also name specific skills; it defaults to `[name]`. Set
+`"full_depth": true` when the repo keeps its skills in nested folders, so the
+installer passes `--full-depth`.
 
 ## Install
 

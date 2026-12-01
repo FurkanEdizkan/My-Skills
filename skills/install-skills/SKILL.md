@@ -57,6 +57,7 @@ No file means no external skills.
   { "name": "superpowers",           // a pack: name is just a label
     "source": "obra/superpowers",
     "skills": ["*"],                 // optional; default [name]; "*" = whole pack
+    "full_depth": true,              // optional; skills sit in nested folders
     "...": "..." }
 ] }
 ```
@@ -109,6 +110,9 @@ npx skills add <install-source> --skill <name> -a claude-code -y [-g]
 # a whole pack
 npx skills add <install-source> --skill '*' -a claude-code -y [-g]
 ```
+
+Add `--full-depth` to the command (including `--list`) for entries with
+`"full_depth": true`. Without it, the CLI misses skills kept in nested folders.
 
 - Install to other agents too (`-a '*'` or `-a claude-code -a cursor`) only if
   the user asks.
